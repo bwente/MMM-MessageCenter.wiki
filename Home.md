@@ -1,0 +1,28 @@
+# MMM-MessageCenter
+
+MMM-MessageCenter gives MagicMirror² a calm, reviewable notification inbox. It
+normalizes messages from Home Assistant, MagicMirror modules, MQTT, webhooks,
+and local monitoring scripts without depending on any particular hardware.
+
+Use this wiki for copy-and-paste examples. See the repository README for the
+complete configuration reference and security model.
+
+## Start here
+
+- [[Quick Start]]
+- [[Home Assistant Examples]]
+- [[MQTT Examples]]
+- [[Doorbell Images]]
+- [[Weather Alerts]]
+- [[MMM-Remote-Control Testing]]
+- [[Local System Alerts]]
+- [[Message Lifecycle and Security]]
+
+## Common uses
+
+- Appliance-complete and chore reminders
+- Doorbell alerts with cached camera snapshots
+- Weather and rain warnings
+- Network, storage, and service-health messages
+- A compact recent-message region on a standard mirror
+- A full-page touch or non-touch household inbox
