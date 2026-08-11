@@ -57,6 +57,47 @@ update the same event instead of filling the inbox with duplicate warnings.
 - Read-only filesystem or storage errors
 - Operating-system updates available
 
+## Copy-and-paste storage monitor
+
+The repository includes a small, versioned
+[`examples/system-monitor.sh`](https://github.com/bwente/MMM-MessageCenter/blob/main/examples/system-monitor.sh)
+script. It checks free storage, sends a warning only when the configured
+threshold is crossed, and clears the active warning when storage recovers.
+
+After enabling the Unix socket in MessageCenter, run these commands on the
+mirror:
+
+```sh
+sudo apt update
+sudo apt install socat
+cd ~/MagicMirror/modules/MMM-MessageCenter
+./examples/system-monitor.sh
+```
+
+The default warning threshold is 10% free storage. To test with a different
+threshold for one run:
+
+```sh
+MESSAGECENTER_MIN_FREE_PERCENT=25 ./examples/system-monitor.sh
+```
+
+To check automatically every five minutes, open the current user's crontab:
+
+```sh
+crontab -e
+```
+
+Add this line, adjusting the MagicMirror path if necessary:
+
+```cron
+*/5 * * * * /home/pi/MagicMirror/modules/MMM-MessageCenter/examples/system-monitor.sh
+```
+
+Run the script as the same user that runs MagicMirror so it can access the
+default `0o600` socket. The script stores only its current `ok` or `warning`
+state in `/tmp`, which prevents it from repeating the same alert every five
+minutes.
+
 Keep the actual disk, network, temperature, and service checks in separate
 scripts or services. MessageCenter supplies transport, normalization,
 presentation, and attention semantics while remaining hardware-independent.
