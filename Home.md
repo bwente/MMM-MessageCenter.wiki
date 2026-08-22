@@ -24,5 +24,5 @@ complete configuration reference and security model.
 - Doorbell alerts with cached camera snapshots
 - Weather and rain warnings
 - Network, storage, and service-health messages
-- A compact recent-message region on a standard mirror
+- A minimal line list or compact recent-message region on a standard mirror
 - A full-page touch or non-touch household inbox
