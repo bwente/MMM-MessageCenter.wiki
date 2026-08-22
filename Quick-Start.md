@@ -1,5 +1,9 @@
 # Quick Start
 
+MMM-MessageCenter 0.3.0 requires MagicMirror² 2.37.0 or newer and follows its
+supported Node.js range: Node 22.21.1 or newer in the Node 22 series, or Node 24
+and newer.
+
 Install from the MagicMirror `modules` directory:
 
 ```sh
@@ -63,3 +67,11 @@ contrast, add this optional rule to `css/custom.css`:
   --message-center-line-background: rgba(0, 0, 0, 0.35);
 }
 ```
+
+## Language, locale, and time
+
+MessageCenter includes English, German, Spanish, and French interface text. It
+uses MagicMirror's global `language`, `locale`, and `timeFormat` settings, so no
+module-specific language configuration is needed. Message titles and bodies
+sent by users or integrations are displayed exactly as supplied and are not
+translated.
