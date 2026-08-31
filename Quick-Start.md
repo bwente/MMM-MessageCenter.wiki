@@ -22,6 +22,8 @@ Add a minimal recent-message list to `config/config.js`:
     displayMode: "line",
     maxVisibleMessages: 3,
     lineShowBody: false,
+    showControls: false,
+    showSummary: false,
     pages: false
   }
 }
@@ -51,6 +53,8 @@ Examples]] before accepting requests from another device.
 - `line` is the quietest option for a normal mirror region. It shows a
   priority edge, title, and time on a transparent row. Set `lineShowBody: true`
   to add one truncated body line. Images and controls are intentionally omitted.
+  The example also hides the unread/total summary for a quieter non-interactive
+  display. Keep `showSummary: true` when the total count is useful.
 - `compact` shows small cards with body text, source labels, and image
   thumbnails.
 - `page` is the complete inbox with history, images, and optional controls.
