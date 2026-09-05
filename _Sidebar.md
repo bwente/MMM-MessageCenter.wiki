@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Quick Start]]
+- [[MMM-Config Setup]]
 - [[Home Assistant Examples]]
 - [[MQTT Examples]]
 - [[Doorbell Images]]

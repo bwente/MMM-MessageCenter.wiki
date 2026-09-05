@@ -10,6 +10,7 @@ complete configuration reference and security model.
 ## Start here
 
 - [[Quick Start]]
+- [[MMM-Config Setup]]
 - [[Home Assistant Examples]]
 - [[MQTT Examples]]
 - [[Doorbell Images]]
