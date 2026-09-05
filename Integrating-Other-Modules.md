@@ -53,6 +53,33 @@ this.sendNotification("MESSAGE_CENTER_MESSAGE", {
 
 `MC_MESSAGE` remains supported as a compatibility name.
 
+### Synchronizing active events
+
+Providers that maintain a complete active set—such as official weather alerts
+or service disruptions—can use `MESSAGE_CENTER_SYNC`. Messages missing from a
+later successful snapshot are resolved automatically:
+
+```js
+this.sendNotification("MESSAGE_CENTER_SYNC", {
+  source: "official-alert-provider",
+  showToasts: false,
+  messages: activeAlerts.map((alert) => ({
+    id: alert.id,
+    type: "weather.alert",
+    title: alert.title,
+    body: alert.description,
+    urgency: alert.urgency,
+    retention: alert.retention,
+    expires: alert.expires
+  }))
+});
+```
+
+Snapshots are limited to 100 entries and rejected before anything is removed
+if an entry is malformed or claims another source. The provider remains
+responsible for fetching data, selecting relevant events, and mapping severity;
+MessageCenter remains the router and presentation layer.
+
 ## Enhanced adapters
 
 Some existing module events contain useful lifecycle information that generic
