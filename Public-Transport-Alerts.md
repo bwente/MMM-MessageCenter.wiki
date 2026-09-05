@@ -1,9 +1,3 @@
-# Public Transport Alerts
-
-> **Availability:** This integration is being prepared for the next
-> MMM-MessageCenter release. The corresponding outgoing notification support
-> is currently available on MMM-PublicTransportHub's `develop` branch.
-
 [MMM-PublicTransportHub](https://github.com/KristjanESPERANTO/MMM-PublicTransportHub)
 can turn normalized transit data into global `PTH_SERVICE_ALERT` notifications.
 MessageCenter acts only as the presentation layer: PublicTransportHub decides
