@@ -76,6 +76,15 @@ preserves that wording and adds a translated **Public Transport** source label.
 Concise, self-contained titles work especially well in line mode; compact and
 full-page modes can display the longer body text.
 
+## Line mode
+
+![Public transport and weather alerts together in MessageCenter line mode](images/public-transport-hub-line-mode.png)
+
+Line mode keeps service alerts useful in a standard MagicMirror region without
+turning the region into a second inbox. It shows the alert title and time, plus
+one truncated detail line when `lineShowBody: true`. The complete body remains
+available in compact or full-page mode.
+
 Both modules remain independent. PublicTransportHub can broadcast service
 events without MessageCenter, and MessageCenter continues to work when
 PublicTransportHub is absent.
