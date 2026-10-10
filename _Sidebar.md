@@ -8,6 +8,7 @@
 - [[Doorbell Images]]
 - [[Weather Alerts]]
 - [[Public Transport Alerts]]
+- [[MyScoreboard Game Alerts]]
 - [[Integrating Other Modules]]
 - [[MMM-Remote-Control Testing]]
 - [[Local System Alerts]]
