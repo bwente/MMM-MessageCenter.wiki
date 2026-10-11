@@ -95,3 +95,14 @@ updates replace the existing entry rather than creating duplicates.
 Line mode presents the matchup and time in a small region. Compact and full-page
 modes can show the generated score detail. Team and league data remain owned by
 MyScoreboard; MessageCenter only normalizes and displays the event.
+
+For numeric head-to-head scores, the detail begins with a glanceable marker and
+puts the higher score first:
+
+- `▲ Orlando City SC 2 · Columbus Crew 1 — Leads`
+- `= Columbus Crew 1 · Orlando City SC 1 — Tied`
+- `✓ Orlando City SC 2 · Columbus Crew 1 — Final`
+
+Non-numeric and ranked results stay in the provider's original order.
+MessageCenter does not guess how golf, racing, or other standings-based sports
+should be interpreted.
