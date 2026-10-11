@@ -9,10 +9,11 @@ The integration deliberately favors calm, glanceable messages:
 
 - Game started
 - Halftime, when the provider supplies a halftime state
+- Score changes for leagues that explicitly opt in
 - Final score
 
-Score-by-score updates are not retained by MessageCenter. That keeps basketball
-and other high-scoring games from flooding the inbox.
+Score updates remain opt-in by league. This makes a goal useful for soccer or
+hockey without flooding the inbox during basketball games.
 
 ## Current availability
 
@@ -33,7 +34,10 @@ teams you follow:
   config: {
     gameEventNotifications: {
       enabled: true,
-      events: ["game.started", "game.halftime", "game.final"]
+      events: ["game.started", "game.halftime", "game.final"],
+      leagueEvents: {
+        USA_MLS: ["game.started", "game.halftime", "game.score", "game.final"]
+      }
     },
     sports: [
       { league: "USA_MLS", teams: ["ORL"] },
@@ -44,7 +48,9 @@ teams you follow:
 ```
 
 Use the league and team codes documented by MyScoreboard. The example teams are
-only illustrative.
+only illustrative. A `leagueEvents` entry replaces the global `events` list for
+that league. In this example MLS emits score updates while NBA uses the quieter
+global list.
 
 MyScoreboard can also run without a `position` when it is used only as a data
 provider for MessageCenter. Give it a position if you also want the normal
@@ -62,7 +68,11 @@ explicit form is equivalent:
 ```js
 internalNotifications: {
   myScoreboard: {
-    enabled: true
+    enabled: true,
+    startedExpiresAfterMinutes: 120,
+    halftimeExpiresAfterMinutes: 45,
+    scoreExpiresAfterMinutes: 120,
+    finalExpiresAfterMinutes: 720
   }
 }
 ```
@@ -77,8 +87,9 @@ updates replace the existing entry rather than creating duplicates.
 
 | Milestone | Urgency | Retention | Expiration |
 |---|---|---|---|
-| Game started | Passive | Archive | 6 hours |
-| Halftime | Attention | Until viewed | 4 hours |
+| Game started | Passive | Archive | 2 hours |
+| Halftime | Attention | Until viewed | 45 minutes |
+| Score | Attention | Until viewed | 2 hours |
 | Final | Attention | Until viewed | 12 hours |
 
 Line mode presents the matchup and time in a small region. Compact and full-page
